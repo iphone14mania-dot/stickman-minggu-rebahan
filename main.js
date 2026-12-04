@@ -558,34 +558,34 @@ const SCENES = [
   { t0: 57, d: 19.5, draw: sc5, accent: '#e63946', chip: 'MINGGU MALAM' }
 ];
 const CUES = [
-  [0.0, 3.2, 'Pernah nggak, hari Minggu lu punya segudang rencana…'],
-  [3.3, 1.7, 'tapi tiba-tiba sadar, matahari sudah terbenam?'],
-  [5.2, 3.3, 'Sabtu malam, si tokoh sudah menyusun rencana luar biasa.'],
-  [8.7, 4.2, 'Besok mau jogging, bersihin kamar, belanja, baca buku, bahkan mulai hidup sehat.'],
-  [13.0, 2.0, 'Dia sampai memasang alarm jam 6 pagi.'],
-  [15.2, 2.0, 'Minggu pagi, alarm berbunyi.'],
-  [17.4, 2.6, 'Dia membuka mata, melihat jam, lalu berkata…'],
+  [0.0, 3.0, 'Pernah nggak punya segudang rencana hari Minggu…'],
+  [2.9, 1.8, 'lalu sadar matahari sudah terbenam?'],
+  [5.2, 3.4, 'Sabtu malam, si tokoh menyusun rencana luar biasa.'],
+  [8.7, 3.7, 'Jogging, bersihin kamar, belanja, baca buku, hidup sehat.'],
+  [12.4, 2.0, 'Sampai alarm jam 6 dipasang.'],
+  [15.2, 2.0, 'Minggu pagi, alarm bunyi.'],
+  [17.4, 2.6, 'Dia buka mata, lihat jam, lalu berkata…'],
   [20.2, 1.8, '“Lima menit lagi deh.”', 'c'],
-  [22.2, 1.9, 'Lima menit berubah jadi satu jam.'],
-  [24.2, 2.8, 'Begitu bangun, dia langsung mengambil HP dan membuka media sosial.'],
-  [27.2, 2.0, 'Niatnya cuma scrolling sebentar.'],
-  [29.4, 2.0, 'Tapi tiba-tiba sudah jam 11 siang.'],
-  [31.6, 2.2, 'Perut lapar, akhirnya pesan makanan.'],
-  [34.0, 3.2, 'Setelah makan, muncul rasa kantuk yang luar biasa.'],
+  [22.2, 1.9, 'Lima menit jadi satu jam.'],
+  [24.2, 2.5, 'Bangun-bangun langsung buka HP.'],
+  [27.2, 2.0, 'Niatnya scrolling sebentar.'],
+  [29.4, 2.0, 'Tiba-tiba sudah jam 11 siang.'],
+  [31.6, 2.2, 'Lapar, akhirnya pesan makanan.'],
+  [34.0, 3.0, 'Habis makan, ngantuk luar biasa.'],
   [37.4, 1.1, 'Dia pun berkata…'],
-  [38.7, 3.1, '“Rebahan sebentar nggak bakal masalah.”', 'c'],
-  [42.0, 3.5, 'Ketika membuka mata lagi, suasana kamar sudah gelap.'],
-  [45.7, 2.8, 'Dia melihat jam menunjukkan pukul 6 sore.'],
+  [38.7, 2.8, '“Rebahan sebentar nggak masalah.”', 'c'],
+  [42.0, 3.1, 'Pas buka mata, kamar sudah gelap.'],
+  [45.7, 2.2, 'Jam enam sore!'],
   [48.7, 1.1, 'Jogging gagal.'],
-  [50.0, 1.6, 'Kamar masih berantakan.'],
+  [50.0, 1.6, 'Kamar berantakan.'],
   [51.8, 1.2, 'Buku belum dibuka.'],
-  [53.2, 1.8, 'Bahkan mandi pun belum.'],
-  [57.0, 4.0, 'Dia terdiam beberapa detik, lalu mengambil HP dan membuka kalender.'],
+  [53.2, 1.8, 'Mandi pun belum.'],
+  [57.0, 3.4, 'Dia ambil HP, buka kalender.'],
   [61.2, 1.6, 'Besok hari Senin.'],
-  [63.0, 2.0, 'Dengan penuh penyesalan, dia berkata…'],
-  [65.2, 2.3, '“Nggak apa-apa, minggu depan gue mulai.”', 'c'],
-  [67.7, 4.3, 'Padahal, kalimat itu sudah dia ucapkan selama tiga bulan berturut-turut.'],
-  [72.3, 4.2, 'Dan yang lebih parah… minggu depan, dia bakal mengulanginya lagi.']
+  [63.0, 2.0, 'Dengan penyesalan, dia berkata…'],
+  [65.2, 2.4, '“Nggak apa-apa, minggu depan gue mulai.”', 'c'],
+  [67.7, 4.1, 'Kalimat itu sudah tiga bulan dia ucapkan.'],
+  [72.3, 4.0, 'Dan minggu depan… dia ulang lagi.']
 ].map(c => ({ t: c[0], d: c[1], text: c[2], kind: c[3] === 'c' ? 'char' : 'narr' }));
 CUES.forEach(c => { c.rate = clamp(c.text.length / (13 * c.d), 0.95, 1.6); });
 
@@ -736,7 +736,7 @@ function sceneIndex(t) { let i = 0; for (let k = 0; k < SCENES.length; k++) if (
 
 function render(t) {
   T = t;
-  const si = sceneIndex(t), S = SCENES[si], lt = t - S.t0;
+  const si = sceneIndex(t), S = SCENES[si], lt = (t - S.t0) / (window.__stretch || 1);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
@@ -837,7 +837,7 @@ loadVO().then(ok => {
     if (span > TOTAL + 0.05) {
       const k = span / TOTAL;
       SCENES.forEach(s => s.t0 *= k); EV.forEach(e => e[0] *= k);
-      TOTAL = span;
+      TOTAL = span; window.__stretch = k;
     }
   }
   $('go').disabled = false; badge();
