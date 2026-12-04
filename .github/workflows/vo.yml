@@ -1,0 +1,39 @@
+name: VO
+on:
+  push:
+    paths:
+      - 'tools/gen_vo.py'
+      - '.github/workflows/vo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    if: "!contains(github.event.head_commit.message, 'audio VO')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install
+        run: |
+          python -m pip install --quiet --upgrade pip
+          pip install --quiet edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: generate
+        run: python tools/gen_vo.py
+      - name: upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo
+          path: audio/
+          retention-days: 30
+      - name: commit hasil
+        run: |
+          git config user.name "vo-bot"
+          git config user.email "vo-bot@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "tidak ada perubahan"; exit 0; fi
+          git commit -m "audio VO: generate ${{ github.run_number }}"
+          git push
