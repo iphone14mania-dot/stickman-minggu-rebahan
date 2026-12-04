@@ -13,11 +13,20 @@ Semua digambar dengan canvas 2D di [main.js](main.js), tanpa library.
 
 Suara narasi memakai file MP3 asli dari `audio/`:
 
-- narator: `id-ID-ArdiNeural`
-- tokoh: `id-ID-GadisNeural` (pitch dinaikkan)
+- narator: `id-ID-ArdiNeural` (kunci `ardi`)
+- tokoh: `id-ID-ArdiNeural` pitch dinaikkan (kunci `ardi-tinggi`)
+
+Buka `audio/samples.html` untuk mendengarkan contoh tiap suara kandidat
+(narator dan tokoh), lalu pilih satu.
 
 Kalau `audio/timing.json` belum ada, pemutar otomatis memakai suara bawaan HP
 (Web Speech). Badge di pojok kanan atas menunjukkan sumber suara yang dipakai.
 
-Membuat ulang VO: ubah teks di `tools/gen_vo.py`, push, lalu tunggu workflow
-**VO** selesai. Hasilnya ter-commit otomatis ke `audio/`.
+Membuat ulang VO:
+
+- Semua baris: ubah teks di `tools/gen_vo.py`, push, lalu tunggu workflow **VO**.
+- Ganti suara saja: jalankan workflow **VO** lewat *Run workflow*, isi
+  `voice_narr` / `voice_char` (mis. `gadis-cepat` + `gadis-tinggi`).
+- Ulang beberapa baris: isi `only` dengan nomor barisnya (mis. `7,15,25`).
+
+Hasilnya ter-commit otomatis ke `audio/`.
