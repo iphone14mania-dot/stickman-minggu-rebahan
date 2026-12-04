@@ -6,17 +6,39 @@ Dijalankan di GitHub Actions (lihat .github/workflows/vo.yml).
 Hasil: audio/vo-00.mp3 ... audio/vo-27.mp3 dan audio/timing.json
 yang dibaca oleh main.js untuk menyinkronkan narasi dengan animasi.
 
-Dipakai TTS neural Microsoft (edge-tts), suara Indonesia:
-  - id-ID-ArdiNeural  -> narator (pria)
-  - id-ID-GadisNeural -> tokoh (wanita, pitch dinaikkan)
+Suara dipilih dari katalog edge-tts (TTS neural Microsoft). Pilihan aktif
+diatur lewat env VOICE_NARR / VOICE_CHAR / VOICE_RATE, atau dengan mengubah
+VOICES di bawah. Contoh suara lain: python tools/gen_vo.py --samples
 """
 import asyncio, json, os, re, struct, subprocess, sys, shutil
 
 TOTAL = 76.5          # durasi film (detik)
 GAP = 0.30            # jeda antar kalimat
 OUT = "audio"
-VOICE_NARR = "id-ID-ArdiNeural"
-VOICE_CHAR = "id-ID-GadisNeural"
+
+# Kandidat suara: kunci -> (voice, rate, pitch, label, cocok untuk)
+VOICES = {
+    "ardi":    ("id-ID-ArdiNeural", "+0%", "+0Hz", "Ardi — pria, kalem & jelas", "narator netral, seperti teman cerita"),
+    "ardi-sp": ("id-ID-ArdiNeural", "+6%", "+12Hz", "Ardi ceria — pria, agak cepat & tinggi", "narator komedi ringan"),
+    "gadis":   ("id-ID-GadisNeural", "+0%", "+0Hz", "Gadis — wanita, ramah", "narator hangat"),
+    "gadis-cepat": ("id-ID-GadisNeural", "+14%", "+20Hz", "Gadis cepat — wanita, tempo naik", "narator cadel komedi"),
+    "gadis-tinggi": ("id-ID-GadisNeural", "+6%", "+45Hz", "Gadis tinggi — wanita, pitch naik", "suara tokoh (lebay)"),
+    "ardi-tinggi": ("id-ID-ArdiNeural", "+8%", "+70Hz", "Ardi tinggi — pria, pitch dinaikkan", "suara tokoh (muda, agak culun)"),
+    "osman":   ("ms-MY-OsmanNeural", "+0%", "+0Hz", "Osman — pria Melayu", "alternatif logat Melayu"),
+}
+NARR_VOICES = ["ardi", "ardi-sp", "gadis", "gadis-cepat", "osman"]
+CHAR_VOICES = ["ardi-tinggi", "gadis-tinggi", "gadis"]
+# Suara yang dipakai film (bisa ditimpa env)
+NARR = os.environ.get("VOICE_NARR", "ardi")
+CHAR = os.environ.get("VOICE_CHAR", "ardi-tinggi")
+ONLY = os.environ.get("ONLY", "")  # daftar indeks baris, mis. "7,15,25"
+
+
+def vconf(key):
+    if key in VOICES:
+        return VOICES[key][:3]
+    # izinkan nama voice mentah, mis. VOICE_NARR=id-ID-GadisNeural
+    return (key, "+0%", "+0Hz")
 
 # (waktu mulai di skrip, teks, 'narr'|'char')
 CUES = [
@@ -108,23 +130,106 @@ async def synth(text: str, voice: str, pitch: str, rate: str, out: str) -> bool:
         return False
 
 
+SAMPLE_LINES = [
+    (0, "Pernah nggak punya segudang rencana hari Minggu..."),
+    (15, "Dan minggu depan... dia ulang lagi."),
+]
+SAMPLE_CHAR = [
+    (75, "Lima menit lagi deh."),
+    (155, "Nggak apa-apa, minggu depan gue mulai."),
+]
+
+
+async def make_samples():
+    """Contoh suara tiap kandidat, untuk dipilih sebelum membuat VO penuh."""
+    d = os.path.join(OUT, "samples")
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith(".mp3"):
+            os.remove(os.path.join(d, f))
+
+    async def run(keys, lines, tag):
+        rows = []
+        for key in keys:
+            voice, rate, pitch, label, use = VOICES[key]
+            got = []
+            for idx, text in lines:
+                fn = os.path.join(d, f"{key}-{idx}.mp3")
+                if not await synth(clean(text), voice, pitch, rate, fn):
+                    print(f"! gagal contoh {key}", file=sys.stderr)
+                    continue
+                got.append({"file": f"samples/{key}-{idx}.mp3", "dur": round(mp3_duration(fn), 2)})
+            print(f"{tag} {key:14s} {voice:22s} {rate:5s} {pitch:6s} {len(got)} contoh")
+            rows.append({"key": key, "label": label, "use": use, "voice": voice,
+                         "env": "VOICE_NARR" if tag == "narr" else "VOICE_CHAR", "files": got})
+        return rows
+
+    narr = await run(NARR_VOICES, SAMPLE_LINES, "narr")
+    char = await run(CHAR_VOICES, SAMPLE_CHAR, "char")
+
+    html = ["""<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh suara VO</title><style>
+body{margin:0;padding:20px 14px 40px;background:#12121a;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+h1{font-size:19px;margin:22px 0 4px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:26px 0 10px}
+p.sub{font-size:13px;opacity:.65;margin:0 0 8px}
+.card{background:#1e1e2b;border-radius:14px;padding:14px;margin-bottom:12px}
+.n{font-size:15px;font-weight:700}.u{font-size:12px;color:#ffd640;margin:2px 0 4px}
+audio{width:100%;margin-top:8px}
+code{font-size:12px;color:#9fd3ff}</style></head><body>
+<h1>Contoh suara VO</h1>
+<p class="sub">Dengarkan, lalu pilih satu narator dan satu suara tokoh. Kode di tiap kartu dipakai untuk mengganti suara film.</p>"""]
+    for title, rows in (("Narator", narr), ("Tokoh (dialog)", char)):
+        html.append(f"<h2>{title}</h2>")
+        for r in rows:
+            html.append(f'<div class="card"><div class="n">{r["label"]}</div><div class="u">{r["use"]} &middot; {r["voice"]}</div>')
+            for f in r["files"]:
+                html.append(f'<audio controls preload="none" src="{f["file"]}"></audio>')
+            html.append(f'<div style="margin-top:6px"><code>{r["env"]}={r["key"]}</code></div></div>')
+    html.append("</body></html>")
+    with open(os.path.join(OUT, "samples.html"), "w", encoding="utf-8") as f:
+        f.write("\n".join(html))
+    with open(os.path.join(d, "list.json"), "w", encoding="utf-8") as f:
+        json.dump({"narr": narr, "char": char}, f, ensure_ascii=False, indent=1)
+    print(f"halaman contoh: {OUT}/samples.html")
+
+
 async def main():
     os.makedirs(OUT, exist_ok=True)
-    for f in os.listdir(OUT):
-        if f.startswith("vo-") and f.endswith(".mp3"):
-            os.remove(os.path.join(OUT, f))
+    only = [int(x) for x in ONLY.split(",") if x.strip().isdigit()]
+    if not only:
+        for f in os.listdir(OUT):
+            if f.startswith("vo-") and f.endswith(".mp3"):
+                os.remove(os.path.join(OUT, f))
+    old = {}
+    tp = os.path.join(OUT, "timing.json")
+    if only and os.path.exists(tp):
+        try:
+            for it in json.load(open(tp, encoding="utf-8"))["items"]:
+                old[it["file"]] = it
+        except Exception:
+            old = {}
+
+    vn, rn, pn = vconf(NARR)
+    vc, rc, pc = vconf(CHAR)
+    print(f"narator: {NARR} = {vn} {rn} {pn}")
+    print(f"tokoh  : {CHAR} = {vc} {rc} {pc}")
+    print(f"baris  : {'semua' if not only else only}")
 
     items = []
     for i, (t0, text, kind) in enumerate(CUES):
         fn = os.path.join(OUT, f"vo-{i:02d}.mp3")
-        voice = VOICE_CHAR if kind == "char" else VOICE_NARR
-        pitch = "+40Hz" if kind == "char" else "+0Hz"
-        rate = "+0%"
+        if only and i not in only:
+            prev = old.get(f"vo-{i:02d}.mp3")
+            items.append({"file": f"vo-{i:02d}.mp3", "text": text, "kind": kind,
+                          "dur": prev["dur"] if prev else 2.0})
+            continue
+        voice, rate, pitch = (vc, rc, pc) if kind == "char" else (vn, rn, pn)
         ok = await synth(clean(text), voice, pitch, rate, fn)
         if not ok:
-            # coba sekali lagi dengan suara lain
-            voice = VOICE_NARR if kind == "char" else VOICE_CHAR
-            ok = await synth(clean(text), voice, "+0Hz", rate, fn)
+            # coba sekali lagi dengan suara narator
+            voice, rate, pitch = vn, rn, pn
+            ok = await synth(clean(text), voice, pitch, rate, fn)
         if not ok:
             raise SystemExit(f"gagal membuat VO untuk baris {i}")
         d = mp3_duration(fn)
@@ -152,12 +257,11 @@ async def main():
         starts.append(round(s, 3))
         cur = s + items[i]["dur"] + GAP
     natural = round(cur + 0.9, 3)
-    fade_at = round(max(TOTAL - 0.6, natural - 3.5), 3)
 
     meta = {
         "total": TOTAL,
         "natural": natural,
-        "voices": {"narr": VOICE_NARR, "char": VOICE_CHAR},
+        "voices": {"narr": NARR, "char": CHAR, "narr_raw": vn, "char_raw": vc},
         "items": [{**it, "start": starts[i]} for i, it in enumerate(items)],
     }
     with open(os.path.join(OUT, "timing.json"), "w", encoding="utf-8") as f:
@@ -166,4 +270,7 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if "--samples" in sys.argv:
+        asyncio.run(make_samples())
+    else:
+        asyncio.run(main())
