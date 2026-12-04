@@ -736,7 +736,11 @@ function sceneIndex(t) { let i = 0; for (let k = 0; k < SCENES.length; k++) if (
 
 function render(t) {
   T = t;
-  const si = sceneIndex(t), S = SCENES[si], lt = (t - S.t0) / (window.__stretch || 1);
+  const si = sceneIndex(t), S = SCENES[si];
+  // waktu lokal: tiap adegan melar hanya di dalam batasnya sendiri
+  const next = si + 1 < SCENES.length ? SCENES[si + 1].t0 : TOTAL;
+  const k = (next - S.t0) / S.d;
+  const lt = (t - S.t0) / (k > 1 ? k : 1);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
@@ -833,11 +837,16 @@ $('prog').addEventListener('pointerdown', e => {
 $('go').disabled = true; badge();
 loadVO().then(ok => {
   if (ok && VO.total > 0) {
-    const span = LINES[LINES.length - 1].start + LINES[LINES.length - 1].dur + 1.2;
-    if (span > TOTAL + 0.05) {
-      const k = span / TOTAL;
-      SCENES.forEach(s => s.t0 *= k); EV.forEach(e => e[0] *= k);
-      TOTAL = span; window.__stretch = k;
+    // VO bisa lebih panjang dari film: hanya ujung tiap adegan yang melar,
+    // jadi VO tetap duduk di adegan yang sama.
+    const last = LINES[LINES.length - 1];
+    const need = last.start + last.dur + 1.0;
+    const S5 = SCENES[SCENES.length - 1], have = TOTAL - S5.t0;
+    if (need > TOTAL + 0.05) {
+      S5.d = Math.max(S5.d, need - S5.t0);
+      const m = have > 0 ? S5.d / have : 1;
+      EV.forEach(e => { if (e[0] > S5.t0) e[0] = S5.t0 + (e[0] - S5.t0) * m; });
+      TOTAL = S5.t0 + S5.d;
     }
   }
   $('go').disabled = false; badge();
