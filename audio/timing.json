@@ -1,9 +1,11 @@
 {
  "total": 76.5,
- "natural": 82.74,
+ "natural": 81.708,
  "voices": {
-  "narr": "id-ID-ArdiNeural",
-  "char": "id-ID-GadisNeural"
+  "narr": "ardi",
+  "char": "ardi-tinggi",
+  "narr_raw": "id-ID-ArdiNeural",
+  "char_raw": "id-ID-ArdiNeural"
  },
  "items": [
   {
@@ -59,7 +61,7 @@
    "file": "vo-07.mp3",
    "text": "Lima menit lagi deh.",
    "kind": "char",
-   "dur": 2.136,
+   "dur": 2.04,
    "start": 23.652
   },
   {
@@ -67,140 +69,140 @@
    "text": "Lima menit jadi satu jam.",
    "kind": "narr",
    "dur": 2.136,
-   "start": 26.088
+   "start": 25.992
   },
   {
    "file": "vo-09.mp3",
    "text": "Bangun-bangun langsung buka HP.",
    "kind": "narr",
    "dur": 2.688,
-   "start": 28.524
+   "start": 28.428
   },
   {
    "file": "vo-10.mp3",
    "text": "Niatnya scrolling sebentar.",
    "kind": "narr",
    "dur": 2.28,
-   "start": 31.512
+   "start": 31.416
   },
   {
    "file": "vo-11.mp3",
    "text": "Tiba-tiba sudah jam 11 siang.",
    "kind": "narr",
    "dur": 2.352,
-   "start": 34.092
+   "start": 33.996
   },
   {
    "file": "vo-12.mp3",
    "text": "Lapar, akhirnya pesan makanan.",
    "kind": "narr",
    "dur": 2.568,
-   "start": 36.744
+   "start": 36.648
   },
   {
    "file": "vo-13.mp3",
    "text": "Habis makan, ngantuk luar biasa.",
    "kind": "narr",
    "dur": 3.288,
-   "start": 39.612
+   "start": 39.516
   },
   {
    "file": "vo-14.mp3",
    "text": "Dia pun berkata...",
    "kind": "narr",
    "dur": 1.872,
-   "start": 43.2
+   "start": 43.104
   },
   {
    "file": "vo-15.mp3",
    "text": "Rebahan sebentar nggak masalah.",
    "kind": "char",
-   "dur": 3.168,
-   "start": 45.372
+   "dur": 2.4,
+   "start": 45.276
   },
   {
    "file": "vo-16.mp3",
    "text": "Pas buka mata, kamar sudah gelap.",
    "kind": "narr",
    "dur": 3.192,
-   "start": 48.84
+   "start": 47.976
   },
   {
    "file": "vo-17.mp3",
    "text": "Jam enam sore!",
    "kind": "narr",
    "dur": 2.016,
-   "start": 52.332
+   "start": 51.468
   },
   {
    "file": "vo-18.mp3",
    "text": "Jogging gagal.",
    "kind": "narr",
    "dur": 1.872,
-   "start": 54.648
+   "start": 53.784
   },
   {
    "file": "vo-19.mp3",
    "text": "Kamar berantakan.",
    "kind": "narr",
    "dur": 1.896,
-   "start": 56.82
+   "start": 55.956
   },
   {
    "file": "vo-20.mp3",
    "text": "Buku belum dibuka.",
    "kind": "narr",
    "dur": 1.872,
-   "start": 59.016
+   "start": 58.152
   },
   {
    "file": "vo-21.mp3",
    "text": "Mandi pun belum.",
    "kind": "narr",
    "dur": 2.04,
-   "start": 61.188
+   "start": 60.324
   },
   {
    "file": "vo-22.mp3",
    "text": "Dia ambil HP, buka kalender.",
    "kind": "narr",
    "dur": 3.264,
-   "start": 63.528
+   "start": 62.664
   },
   {
    "file": "vo-23.mp3",
    "text": "Besok hari Senin.",
    "kind": "narr",
    "dur": 1.896,
-   "start": 67.092
+   "start": 66.228
   },
   {
    "file": "vo-24.mp3",
    "text": "Dengan penyesalan, dia berkata...",
    "kind": "narr",
    "dur": 2.424,
-   "start": 69.288
+   "start": 68.424
   },
   {
    "file": "vo-25.mp3",
    "text": "Nggak apa-apa, minggu depan gue mulai.",
    "kind": "char",
-   "dur": 3.0,
-   "start": 72.012
+   "dur": 2.832,
+   "start": 71.148
   },
   {
    "file": "vo-26.mp3",
    "text": "Kalimat itu sudah tiga bulan dia ucapkan.",
    "kind": "narr",
    "dur": 3.144,
-   "start": 75.312
+   "start": 74.28
   },
   {
    "file": "vo-27.mp3",
    "text": "Dan minggu depan... dia ulang lagi.",
    "kind": "narr",
    "dur": 2.784,
-   "start": 78.756
+   "start": 77.724
   }
  ]
 }

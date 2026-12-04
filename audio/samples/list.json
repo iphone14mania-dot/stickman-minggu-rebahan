@@ -1,0 +1,142 @@
+{
+ "narr": [
+  {
+   "key": "ardi",
+   "label": "Ardi — pria, kalem & jelas",
+   "use": "narator netral, seperti teman cerita",
+   "voice": "id-ID-ArdiNeural",
+   "env": "VOICE_NARR",
+   "files": [
+    {
+     "file": "samples/ardi-0.mp3",
+     "dur": 3.19
+    },
+    {
+     "file": "samples/ardi-15.mp3",
+     "dur": 2.78
+    }
+   ]
+  },
+  {
+   "key": "ardi-sp",
+   "label": "Ardi ceria — pria, agak cepat & tinggi",
+   "use": "narator komedi ringan",
+   "voice": "id-ID-ArdiNeural",
+   "env": "VOICE_NARR",
+   "files": [
+    {
+     "file": "samples/ardi-sp-0.mp3",
+     "dur": 3.0
+    },
+    {
+     "file": "samples/ardi-sp-15.mp3",
+     "dur": 2.64
+    }
+   ]
+  },
+  {
+   "key": "gadis",
+   "label": "Gadis — wanita, ramah",
+   "use": "narator hangat",
+   "voice": "id-ID-GadisNeural",
+   "env": "VOICE_NARR",
+   "files": [
+    {
+     "file": "samples/gadis-0.mp3",
+     "dur": 3.98
+    },
+    {
+     "file": "samples/gadis-15.mp3",
+     "dur": 3.86
+    }
+   ]
+  },
+  {
+   "key": "gadis-cepat",
+   "label": "Gadis cepat — wanita, tempo naik",
+   "use": "narator cadel komedi",
+   "voice": "id-ID-GadisNeural",
+   "env": "VOICE_NARR",
+   "files": [
+    {
+     "file": "samples/gadis-cepat-0.mp3",
+     "dur": 3.5
+    },
+    {
+     "file": "samples/gadis-cepat-15.mp3",
+     "dur": 3.41
+    }
+   ]
+  },
+  {
+   "key": "osman",
+   "label": "Osman — pria Melayu",
+   "use": "alternatif logat Melayu",
+   "voice": "ms-MY-OsmanNeural",
+   "env": "VOICE_NARR",
+   "files": [
+    {
+     "file": "samples/osman-0.mp3",
+     "dur": 3.72
+    },
+    {
+     "file": "samples/osman-15.mp3",
+     "dur": 3.02
+    }
+   ]
+  }
+ ],
+ "char": [
+  {
+   "key": "ardi-tinggi",
+   "label": "Ardi tinggi — pria, pitch dinaikkan",
+   "use": "suara tokoh (muda, agak culun)",
+   "voice": "id-ID-ArdiNeural",
+   "env": "VOICE_CHAR",
+   "files": [
+    {
+     "file": "samples/ardi-tinggi-75.mp3",
+     "dur": 2.04
+    },
+    {
+     "file": "samples/ardi-tinggi-155.mp3",
+     "dur": 2.98
+    }
+   ]
+  },
+  {
+   "key": "gadis-tinggi",
+   "label": "Gadis tinggi — wanita, pitch naik",
+   "use": "suara tokoh (lebay)",
+   "voice": "id-ID-GadisNeural",
+   "env": "VOICE_CHAR",
+   "files": [
+    {
+     "file": "samples/gadis-tinggi-75.mp3",
+     "dur": 2.4
+    },
+    {
+     "file": "samples/gadis-tinggi-155.mp3",
+     "dur": 3.94
+    }
+   ]
+  },
+  {
+   "key": "gadis",
+   "label": "Gadis — wanita, ramah",
+   "use": "narator hangat",
+   "voice": "id-ID-GadisNeural",
+   "env": "VOICE_CHAR",
+   "files": [
+    {
+     "file": "samples/gadis-75.mp3",
+     "dur": 2.54
+    },
+    {
+     "file": "samples/gadis-155.mp3",
+     "dur": 4.18
+    }
+   ]
+  }
+ ]
+}
