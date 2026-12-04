@@ -1,0 +1,206 @@
+{
+ "total": 76.5,
+ "natural": 91.884,
+ "voices": {
+  "narr": "id-ID-ArdiNeural",
+  "char": "id-ID-GadisNeural"
+ },
+ "items": [
+  {
+   "file": "vo-00.mp3",
+   "text": "Pernah nggak, hari Minggu lu punya segudang rencana...",
+   "kind": "narr",
+   "dur": 3.432,
+   "start": 0.0
+  },
+  {
+   "file": "vo-01.mp3",
+   "text": "tapi tiba-tiba sadar, matahari sudah terbenam?",
+   "kind": "narr",
+   "dur": 2.64,
+   "start": 3.732
+  },
+  {
+   "file": "vo-02.mp3",
+   "text": "Sabtu malam, si tokoh sudah menyusun rencana luar biasa.",
+   "kind": "narr",
+   "dur": 3.696,
+   "start": 6.672
+  },
+  {
+   "file": "vo-03.mp3",
+   "text": "Besok mau jogging, bersihin kamar, belanja, baca buku, bahkan mulai hidup sehat.",
+   "kind": "narr",
+   "dur": 4.872,
+   "start": 10.668
+  },
+  {
+   "file": "vo-04.mp3",
+   "text": "Dia sampai memasang alarm jam 6 pagi.",
+   "kind": "narr",
+   "dur": 2.424,
+   "start": 15.84
+  },
+  {
+   "file": "vo-05.mp3",
+   "text": "Minggu pagi, alarm berbunyi.",
+   "kind": "narr",
+   "dur": 2.424,
+   "start": 18.564
+  },
+  {
+   "file": "vo-06.mp3",
+   "text": "Dia membuka mata, melihat jam, lalu berkata...",
+   "kind": "narr",
+   "dur": 3.144,
+   "start": 21.288
+  },
+  {
+   "file": "vo-07.mp3",
+   "text": "Lima menit lagi deh.",
+   "kind": "char",
+   "dur": 2.136,
+   "start": 24.732
+  },
+  {
+   "file": "vo-08.mp3",
+   "text": "Lima menit berubah jadi satu jam.",
+   "kind": "narr",
+   "dur": 2.232,
+   "start": 27.168
+  },
+  {
+   "file": "vo-09.mp3",
+   "text": "Begitu bangun, dia langsung mengambil HP dan membuka media sosial.",
+   "kind": "narr",
+   "dur": 3.384,
+   "start": 29.7
+  },
+  {
+   "file": "vo-10.mp3",
+   "text": "Niatnya cuma scrolling sebentar.",
+   "kind": "narr",
+   "dur": 2.328,
+   "start": 33.384
+  },
+  {
+   "file": "vo-11.mp3",
+   "text": "Tapi tiba-tiba sudah jam 11 siang.",
+   "kind": "narr",
+   "dur": 2.424,
+   "start": 36.012
+  },
+  {
+   "file": "vo-12.mp3",
+   "text": "Perut lapar, akhirnya pesan makanan.",
+   "kind": "narr",
+   "dur": 2.592,
+   "start": 38.736
+  },
+  {
+   "file": "vo-13.mp3",
+   "text": "Setelah makan, muncul rasa kantuk yang luar biasa.",
+   "kind": "narr",
+   "dur": 3.552,
+   "start": 41.628
+  },
+  {
+   "file": "vo-14.mp3",
+   "text": "Dia pun berkata...",
+   "kind": "narr",
+   "dur": 1.872,
+   "start": 45.48
+  },
+  {
+   "file": "vo-15.mp3",
+   "text": "Rebahan sebentar nggak bakal masalah.",
+   "kind": "char",
+   "dur": 3.528,
+   "start": 47.652
+  },
+  {
+   "file": "vo-16.mp3",
+   "text": "Ketika membuka mata lagi, suasana kamar sudah gelap.",
+   "kind": "narr",
+   "dur": 3.984,
+   "start": 51.48
+  },
+  {
+   "file": "vo-17.mp3",
+   "text": "Dia melihat jam menunjukkan pukul 6 sore.",
+   "kind": "narr",
+   "dur": 3.096,
+   "start": 55.764
+  },
+  {
+   "file": "vo-18.mp3",
+   "text": "Jogging gagal.",
+   "kind": "narr",
+   "dur": 1.872,
+   "start": 59.16
+  },
+  {
+   "file": "vo-19.mp3",
+   "text": "Kamar masih berantakan.",
+   "kind": "narr",
+   "dur": 1.944,
+   "start": 61.332
+  },
+  {
+   "file": "vo-20.mp3",
+   "text": "Buku belum dibuka.",
+   "kind": "narr",
+   "dur": 1.872,
+   "start": 63.576
+  },
+  {
+   "file": "vo-21.mp3",
+   "text": "Bahkan mandi pun belum.",
+   "kind": "narr",
+   "dur": 2.328,
+   "start": 65.748
+  },
+  {
+   "file": "vo-22.mp3",
+   "text": "Dia terdiam beberapa detik, lalu mengambil HP dan membuka kalender.",
+   "kind": "narr",
+   "dur": 4.344,
+   "start": 68.376
+  },
+  {
+   "file": "vo-23.mp3",
+   "text": "Besok hari Senin.",
+   "kind": "narr",
+   "dur": 1.896,
+   "start": 73.02
+  },
+  {
+   "file": "vo-24.mp3",
+   "text": "Dengan penuh penyesalan, dia berkata...",
+   "kind": "narr",
+   "dur": 2.472,
+   "start": 75.216
+  },
+  {
+   "file": "vo-25.mp3",
+   "text": "Nggak apa-apa, minggu depan gue mulai.",
+   "kind": "char",
+   "dur": 3.0,
+   "start": 77.988
+  },
+  {
+   "file": "vo-26.mp3",
+   "text": "Padahal, kalimat itu sudah dia ucapkan selama tiga bulan berturut-turut.",
+   "kind": "narr",
+   "dur": 4.848,
+   "start": 81.288
+  },
+  {
+   "file": "vo-27.mp3",
+   "text": "Dan yang lebih parah... minggu depan, dia bakal mengulanginya lagi.",
+   "kind": "narr",
+   "dur": 4.248,
+   "start": 86.436
+  }
+ ]
+}
